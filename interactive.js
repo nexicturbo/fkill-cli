@@ -89,9 +89,14 @@ const preferHeurisicallyInterestingProcesses = (a, b) => {
 	return preferLowAlphanumericNames(a, b);
 };
 
-const isHelperProcess = process_ => process_.name.endsWith('-helper')
-	|| process_.name.endsWith('Helper')
-	|| process_.name.endsWith('HelperApp');
+const helperProcessNamePatterns = [
+	/^-?(?:ba|c|da|fi|k|tc|z)?sh$/i,
+	/helper(?:app)?$/i,
+	/ helper(?: \([^)]+\))?$/i,
+	/-helper$/i,
+];
+
+const isHelperProcess = process_ => helperProcessNamePatterns.some(pattern => pattern.test(process_.name));
 
 const renderPercentage = percents => {
 	const digits = Math.floor(percents * 10).toString().padStart(2, '0');
@@ -284,4 +289,4 @@ const init = async flags => {
 	listProcesses(processesWithPorts, flags);
 };
 
-export {init, handleFkillError};
+export {init, handleFkillError, filterAndSortProcesses};
